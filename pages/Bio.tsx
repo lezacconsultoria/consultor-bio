@@ -7,7 +7,7 @@ import { AppRoutes } from '../types';
 const Bio: React.FC = () => {
   const navigate = useNavigate();
   const whatsappUrl = "https://api.whatsapp.com/send?phone=5491132980398&text=Lezac%20Consultoria%20I%20Me%20interesa%20conocer%20m%C3%A1s";
-  const ebookDownloadUrl = "/Ebook%20I%20Direcci%C3%B3n%20Comercial%202026.pdf";
+  const ebookDestinationUrl = "https://lezacconsultoria.com/presentacion-direccion-comercial-inteligente-2026";
   const calendlyUrl = "https://calendly.com/lezacconsultoria/asesoria-comercial";
   // IMPORTANTE: URL de tu webhook en n8n
   const N8N_WEBHOOK_URL = "https://n8n.lezacconsultoria.com/webhook/ebook-download";
@@ -63,13 +63,8 @@ const Bio: React.FC = () => {
     } catch (error) {
       console.error("Error al enviar el formulario:", error);
     } finally {
-      // Iniciamos la descarga siempre, sin importar si el webhook falló
-      const link = document.createElement('a');
-      link.href = ebookDownloadUrl;
-      link.setAttribute('download', 'Ebook I Dirección Comercial 2026.pdf');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Llevamos al usuario a la presentación, sin importar si el webhook falló
+      window.open(ebookDestinationUrl, '_blank', 'noopener,noreferrer');
       setIsSubmitting(false);
     }
   };
@@ -182,90 +177,71 @@ const Bio: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {
-                icon: "compass_calibration",
-                tag: "ANÁLISIS Y DIAGNÓSTICO",
-                title: "Smart Brújula Comercial",
-                desc: "Ordená tu operación con información clara, detectá oportunidades reales y definí el foco comercial de tu empresa.",
+                icon: "explore",
+                tag: "CONSULTORÍA DE INTELIGENCIA COMERCIAL · ACOMPAÑAMIENTO MENSUAL",
+                title: "Brújula Comercial",
+                desc: "Convertimos tus datos de venta en decisiones sobre clientes, productos, vendedores y rentabilidad. Sabés qué pasa en tu negocio todos los meses, no una vez al año.",
+                cta: "CONOCER BRÚJULA COMERCIAL",
                 accent: "emerald",
-                href: "https://lezacconsultoria.com/smart-brujula",
+                href: "https://lezacconsultoria.com/consultoria-inteligencia-comercial",
+              },
+              {
+                icon: "map",
+                tag: "PROYECTO DE 2 MESES",
+                title: "+Clientes Activos",
+                desc: "Más clientes, más ventas. Geolocalizamos tu base, censamos puntos de venta y rediseñamos las rutas de tu equipo. Proyección: entre +15% y +30% de clientes activos en 60 días.",
+                cta: "CONOCER +CLIENTES ACTIVOS",
+                accent: "sky",
+                href: "https://lezacconsultoria.com/mas-clientes-activos",
+              },
+              {
+                icon: "auto_awesome",
+                tag: "PRIMERA MEJORA EN 15 DÍAS",
+                title: "IA a Medida",
+                desc: "Resolvemos lo que tu empresa necesita. Bots de WhatsApp, herramientas internas, automatizaciones y desarrollos a medida, con inteligencia artificial cuando aporta valor. Primera mejora en 15 días.",
+                cta: "CONOCER IA A MEDIDA",
+                accent: "purple",
+                href: "https://lezacconsultoria.com/ia-a-medida",
               },
               {
                 icon: "chat",
-                tag: "AUTOMATIZACIÓN",
-                title: "WA Smart Ventas",
-                desc: "Transformá WhatsApp en un canal de ventas inteligente, automatizando pedidos y seguimiento.",
+                tag: "",
+                title: "WA Ventas",
+                desc: "Ordenamos y automatizamos pedidos y consultas de clientes por WhatsApp, para que ningún mensaje quede sin respuesta.",
+                cta: "CONOCER WA VENTAS",
                 accent: "emerald",
-                href: "https://lezacconsultoria.com/wa-smart-ventas",
-              },
-              {
-                icon: "pie_chart",
-                tag: "EXPANSIÓN TERRITORIAL",
-                title: "Censo Comercial",
-                desc: "Identificá todos los puntos de venta reales y potenciales para crecer con información validada.",
-                accent: "purple",
-                href: "https://lezacconsultoria.com/censo-comercial",
-              },
-              {
-                icon: "location_on",
-                tag: "INTELIGENCIA TERRITORIAL",
-                title: "Geolocalización de Clientes",
-                desc: "Visualizá tu negocio en el mapa y tomá decisiones estratégicas sobre zonas y cobertura.",
-                accent: "sky",
-                href: "https://lezacconsultoria.com/geolocalizacion",
-              },
-              {
-                icon: "route",
-                tag: "OPTIMIZACIÓN DE RUTAS",
-                title: "Ruteo Comercial",
-                desc: "Organizá recorridos eficientes para tu equipo, reduciendo costos y mejorando la cobertura.",
-                accent: "orange",
-                href: "https://lezacconsultoria.com/ruteo-comercial",
-              },
-              {
-                icon: "groups",
-                tag: "GESTIÓN DE CLIENTES",
-                title: "CRM Smart",
-                desc: "Centralizá información comercial, mejorá el seguimiento y gestioná clientes y prospectos de forma profesional.",
-                accent: "slate",
-                href: null,
+                href: "https://lezacconsultoria.com/wa-ventas",
               },
             ].map((s, idx) => {
               const colors: Record<string, { icon: string; tag: string; bar: string }> = {
                 emerald: { icon: "bg-emerald-400/10 text-emerald-400", tag: "text-emerald-400/70", bar: "bg-emerald-400/40" },
                 purple: { icon: "bg-violet-500/10 text-violet-400", tag: "text-violet-400/70", bar: "bg-violet-400/40" },
                 sky: { icon: "bg-sky-400/10 text-sky-400", tag: "text-sky-400/70", bar: "bg-sky-400/40" },
-                orange: { icon: "bg-orange-400/10 text-orange-400", tag: "text-orange-400/70", bar: "bg-orange-400/40" },
-                slate: { icon: "bg-slate-400/10 text-slate-400", tag: "text-slate-400/70", bar: "bg-slate-400/40" },
               };
               const c = colors[s.accent];
               const cardClass = "group bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 rounded-[2rem] p-8 flex flex-col gap-5 hover:shadow-xl transition-all duration-300";
               const inner = (
                 <>
-                  <div className="flex items-start justify-between">
-                    <div className={`size-12 rounded-2xl flex items-center justify-center ${c.icon} group-hover:scale-110 transition-transform`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className={`size-12 rounded-2xl flex items-center justify-center ${c.icon} group-hover:scale-110 transition-transform shrink-0`}>
                       <span className="material-symbols-outlined text-2xl">{s.icon}</span>
                     </div>
-                    <span className={`text-[9px] font-black tracking-widest uppercase ${c.tag}`}>{s.tag}</span>
+                    {s.tag && <span className={`text-[9px] font-black tracking-widest uppercase text-right ${c.tag}`}>{s.tag}</span>}
                   </div>
                   <div className="flex flex-col gap-2 flex-1">
                     <h4 className="text-lg font-black text-brand-dark dark:text-white tracking-tight">{s.title}</h4>
                     <p className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-relaxed">{s.desc}</p>
                   </div>
                   <div className="flex items-center justify-between mt-auto">
-                    {s.href
-                      ? <span className={`text-[10px] font-black tracking-widest uppercase ${c.tag} flex items-center gap-1`}>CONOCER MÁS →</span>
-                      : <span className="text-[10px] font-black tracking-widest uppercase text-slate-400/50">PRÓXIMAMENTE</span>
-                    }
+                    <span className={`text-[10px] font-black tracking-widest uppercase ${c.tag} flex items-center gap-1`}>{s.cta} →</span>
                     <div className={`h-0.5 w-8 rounded-full ${c.bar} group-hover:w-16 transition-all duration-500`}></div>
                   </div>
                 </>
               );
-              return s.href
-                ? <a key={idx} href={s.href} target="_blank" rel="noopener noreferrer" className={cardClass}>{inner}</a>
-                : <div key={idx} className={cardClass}>{inner}</div>;
+              return <a key={idx} href={s.href} target="_blank" rel="noopener noreferrer" className={cardClass}>{inner}</a>;
             })}
           </div>
         </section>
