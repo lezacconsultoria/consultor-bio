@@ -15,10 +15,15 @@ const Header: React.FC = () => {
           />
         </Link>
         <div className="flex items-center gap-6">
-          <div className="hidden md:flex items-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-widest">
-            <span className="material-symbols-outlined text-sm">lock</span>
-            Confidencial
-          </div>
+          <a
+            href="https://api.whatsapp.com/send?phone=5491154107921&text=Lezac%20Consultoria%20I%20Me%20interesa%20conocer%20m%C3%A1s"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-[10px] md:text-xs font-bold px-4 md:px-6 py-2 md:py-2.5 bg-whatsapp-green text-white rounded-full hover:brightness-95 transition-all shadow-lg shadow-whatsapp-green/20 uppercase tracking-wider whitespace-nowrap"
+          >
+            <span className="material-symbols-outlined text-sm">chat</span>
+            WhatsApp
+          </a>
           <Link
             to={AppRoutes.BOOKING}
             className="text-[10px] md:text-xs font-bold px-4 md:px-6 py-2 md:py-2.5 bg-primary text-white rounded-full hover:bg-primary-dark transition-all shadow-lg shadow-primary/20 uppercase tracking-wider whitespace-nowrap"

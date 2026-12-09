@@ -6,7 +6,7 @@ import { AppRoutes } from '../types';
 
 const Bio: React.FC = () => {
   const navigate = useNavigate();
-  const whatsappUrl = "https://api.whatsapp.com/send?phone=5491132980398&text=Lezac%20Consultoria%20I%20Me%20interesa%20conocer%20m%C3%A1s";
+  const whatsappUrl = "https://api.whatsapp.com/send?phone=5491154107921&text=Lezac%20Consultoria%20I%20Me%20interesa%20conocer%20m%C3%A1s";
   const ebookDestinationUrl = "https://lezacconsultoria.com/presentacion-direccion-comercial-inteligente-2026";
   const calendlyUrl = "https://calendly.com/lezacconsultoria/asesoria-comercial";
   // IMPORTANTE: URL de tu webhook en n8n
